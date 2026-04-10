@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFO360 — Fractional CFO &amp; Controller Services</title>
+  <meta name="description" content="CFO360 delivers fractional CFO and Controller services for growth-oriented businesses — combining senior financial expertise with AI-powered precision." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:,">
+  <style>
+
+    /* ─── Reset ───────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      background: #f7f4ee;
+      color: #1a1714;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── Tokens — palette derived from CFO360 logo ── */
+    :root {
+      --cream:        #f5f3ee;
+      --cream2:       #ecead3;   /* warm sage tint */
+      --white:        #ffffff;
+      --ink:          #1a2755;   /* logo navy blue — used in logo text */
+      --ink2:         #1e3050;
+      --muted:        #5a6e62;
+      --faint:        #96a99e;
+      --green:        #1c3d2c;   /* deep forest green — logo outer ring */
+      --green2:       #24503a;   /* mid forest green */
+      --teal:         #2e7a5c;   /* logo teal accent */
+      --teal2:        #3a9472;   /* lighter teal highlight */
+      --green-light:  #d3e8dd;
+      --charcoal:     #1a2b33;   /* logo bar chart dark */
+      --gold:         #b8935a;
+      --gold-bg:      #f3ebd8;
+      --border:       #d9dfd8;
+      --border2:      #beccbe;
+      --shadow:       0 2px 8px rgba(26,40,32,0.07);
+      --shadow-lg:    0 8px 40px rgba(26,40,32,0.12);
+    }
+
+    /* ─── Layout ──────────────────────────────── */
+    .container       { max-width: 1140px; margin: 0 auto; padding: 0 48px; }
+    .container-sm    { max-width: 780px;  margin: 0 auto; padding: 0 48px; }
+
+    /* ─── Typography helpers ──────────────────── */
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+    .eyebrow-bar { display: block; width: 32px; height: 2px; background: var(--green); border-radius: 2px; }
+    .eyebrow-center { justify-content: center; }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+    .section-title em { font-style: italic; color: var(--green); font-weight: 700; }
+    .section-title .block { display: block; }
+
+    .section-body {
+      font-size: 1.12rem;
+      color: var(--muted);
+      line-height: 1.78;
+      max-width: 580px;
+    }
+    .center .section-body { margin: 0 auto; text-align: center; }
+
+    /* ─── Buttons ─────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 16px 34px;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-arrow { transition: transform 0.22s; }
+    .btn-primary { background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%); color: #fff; }
+    .btn-primary:hover { background: linear-gradient(135deg, var(--green2) 0%, var(--teal2) 100%); }
+    .btn-primary:hover .btn-arrow { transform: translateX(5px); }
+    .btn-outline { background: transparent; border: 2px solid var(--border2); color: var(--ink2); }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); background: var(--green-light); }
+    .btn-white { background: #fff; color: var(--green); }
+    .btn-white:hover { background: var(--green-light); }
+    .btn-white:hover .btn-arrow { transform: translateX(5px); }
+
+    .btn-lg { font-size: 0.9rem; padding: 18px 40px; }
+
+    /* ─── NAV ─────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 900;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .nav.scrolled {
+      background: rgba(247,244,238,0.97);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      max-width: 1140px; margin: 0 auto; padding: 0 48px;
+      height: 100px;
+      display: flex; align-items: center;
+    }
+    .logo { display: flex; align-items: center; flex-shrink: 0; padding-right: 48px; }
+    .logo img {
+      height: 90px;
+      width: auto;
+      display: block;
+    }
+    .nav-links {
+      flex: 1;
+      justify-content: center;
+    }
+    /* Kept for footer dark variant */
+    .logo-cfo  { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; color: var(--ink); }
+    .logo-360  { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; color: var(--green); }
+    .logo-dot  { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-bottom: 10px; margin-left: 2px; flex-shrink: 0; }
+
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--muted); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--ink); border-radius: 2px; }
+    .mobile-nav {
+      display: none; flex-direction: column;
+      background: var(--cream); position: fixed;
+      top: 100px; left: 0; right: 0;
+      padding: 24px 48px 32px;
+      border-bottom: 1px solid var(--border); z-index: 899;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--muted); padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-nav a:last-child { border: none; color: var(--green); }
+
+    /* ─── HERO ────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--cream);
+      padding-top: 100px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 56px 80px 80px;
+      border-right: 1px solid var(--border);
+    }
+    .hero-overline {
+      display: flex; align-items: center; gap: 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 28px;
+    }
+    .hero-overline::before {
+      content: ''; display: block; width: 36px; height: 2px;
+      background: var(--gold); border-radius: 2px;
+    }
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(3rem, 5vw, 5.2rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+    .hero-title em { font-style: italic; color: var(--green); }
+    .hero-body {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.78;
+      margin-bottom: 44px;
+    }
+    .hero-ctas { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; gap: 40px;
+      margin-top: 60px; padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.4rem; font-weight: 900;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--faint); margin-top: 5px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .hero-stat-sep { width: 1px; background: var(--border); align-self: stretch; }
+
+    /* Hero right panel */
+    .hero-right {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 80px 80px 56px;
+      background: var(--white);
+    }
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--white);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--cream);
+    }
+    .panel-header-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.10em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .panel-live {
+      display: flex; align-items: center; gap: 7px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: #2d6a4f;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 3px rgba(46,122,92,0.20);
+    }
+    .panel-body { padding: 0; }
+    .metric-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .metric-row:last-child { border-bottom: none; }
+    .m-label { font-size: 0.92rem; color: var(--muted); font-weight: 500; }
+    .m-right  { display: flex; align-items: center; gap: 12px; }
+    .m-value  { font-family: 'Montserrat', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+    .badge {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 2px;
+    }
+    .badge-up      { background: #e8f5ec; color: #2d6a4f; }
+    .badge-neutral { background: var(--gold-bg); color: var(--gold); }
+
+    /* Mini bar chart */
+    .panel-chart { padding: 20px 24px 0; border-top: 1px solid var(--border); }
+    .chart-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.10em; text-transform: uppercase;
+      color: var(--faint); margin-bottom: 14px;
+    }
+    .chart-bars { display: flex; align-items: flex-end; gap: 5px; height: 56px; margin-bottom: 20px; }
+    .cbar { flex: 1; background: var(--green-light); border-radius: 2px 2px 0 0; }
+    .cbar.current { background: var(--green); }
+
+    /* AI callout */
+    .panel-insight {
+      margin: 0 20px 20px;
+      padding: 16px 18px;
+      background: var(--gold-bg);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 3px 3px 0;
+    }
+    .insight-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.66rem; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 6px;
+    }
+    .insight-text { font-size: 0.88rem; color: var(--ink2); line-height: 1.55; }
+
+    /* ─── TRUST BAR ───────────────────────────── */
+    .trust-bar {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0;
+    }
+    .trust-inner {
+      max-width: 1140px; margin: 0 auto; padding: 0 48px;
+      display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+    }
+    .trust-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--faint); flex-shrink: 0;
+    }
+    .trust-sep { width: 1px; height: 24px; background: var(--border); flex-shrink: 0; }
+    .trust-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+    .trust-stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.9rem; font-weight: 900;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1;
+    }
+    .trust-stat-txt {
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--faint); margin-top: 3px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+
+    /* ─── SECTIONS ────────────────────────────── */
+    .section          { padding: 120px 0; }
+    .section-white    { background: var(--white); }
+    .section-cream2   { background: var(--cream2); }
+    .section-green    { background: var(--charcoal); }
+    .section-header   { margin-bottom: 72px; }
+    .section-header.center { text-align: center; }
+
+    /* ─── SERVICES ────────────────────────────── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-left: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+    }
+    .svc-card {
+      padding: 52px 40px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      transition: background 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .svc-card::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 40px; right: 40px; height: 0;
+      background: linear-gradient(90deg, var(--green), var(--teal)); transition: height 0.3s ease;
+    }
+    .svc-card:hover { background: var(--cream); }
+    .svc-card:hover::after { height: 3px; }
+    .svc-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--faint); margin-bottom: 24px;
+    }
+    .svc-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.3rem; font-weight: 800;
+      letter-spacing: -0.02em; color: var(--ink);
+      margin-bottom: 14px; line-height: 1.2;
+    }
+    .svc-desc { font-size: 0.97rem; color: var(--muted); line-height: 1.75; margin-bottom: 28px; }
+    .svc-cta {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.10em; text-transform: uppercase;
+      color: var(--green); display: flex; align-items: center; gap: 8px;
+      transition: gap 0.2s;
+    }
+    .svc-card:hover .svc-cta { gap: 14px; }
+
+    /* ─── PULLQUOTE ───────────────────────────── */
+    .pullquote-wrap {
+      padding: 88px 0;
+      background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+      text-align: center;
+    }
+    .pullquote-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+      font-weight: 700; font-style: italic;
+      color: #fff; line-height: 1.35;
+      max-width: 860px; margin: 0 auto 24px;
+      padding: 0 48px;
+    }
+    .pullquote-attr {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ─── WHY / PROCESS ──────────────────────── */
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .why-left  { padding-right: 72px; }
+    .why-right { padding-left: 72px; border-left: 1px solid var(--border); }
+
+    .why-item {
+      display: flex; gap: 24px;
+      padding: 28px 0; border-bottom: 1px solid var(--border);
+    }
+    .why-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .why-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem; font-weight: 800;
+      color: var(--gold); flex-shrink: 0; width: 30px; padding-top: 2px;
+    }
+    .why-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--ink); margin-bottom: 8px;
+    }
+    .why-desc { font-size: 0.97rem; color: var(--muted); line-height: 1.73; }
+
+    /* Process timeline */
+    .process-item { display: grid; grid-template-columns: 56px 1fr; position: relative; }
+    .process-item:not(:last-child)::before {
+      content: ''; position: absolute;
+      left: 27px; top: 42px; bottom: 0; width: 1px; background: var(--border);
+    }
+    .process-circle {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 2px solid var(--teal);
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem; font-weight: 900; color: var(--teal);
+      position: relative; z-index: 1;
+    }
+    .process-body { padding: 12px 0 40px 28px; }
+    .process-item:last-child .process-body { padding-bottom: 0; }
+    .process-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: 8px;
+    }
+    .process-desc { font-size: 0.97rem; color: var(--muted); line-height: 1.70; }
+
+    /* ─── AI PLATFORM ────────────────────────── */
+    .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+    .ai-cap { display: flex; gap: 22px; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.10); }
+    .ai-cap:last-child { border-bottom: none; padding-bottom: 0; }
+    .ai-cap-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.07);
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-top: 2px;
+    }
+    .ai-cap-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem; font-weight: 700; color: #fff; margin-bottom: 7px;
+    }
+    .ai-cap-desc { font-size: 0.95rem; color: rgba(255,255,255,0.58); line-height: 1.68; }
+
+    .ai-cards-col { display: flex; flex-direction: column; gap: 16px; }
+    .ai-stat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 3px; padding: 28px;
+    }
+    .ai-stat-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.40); margin-bottom: 10px;
+    }
+    .ai-stat-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem; font-weight: 900; letter-spacing: -0.04em;
+      color: #fff; line-height: 1; margin-bottom: 6px;
+    }
+    .ai-stat-sub { font-size: 0.9rem; color: rgba(255,255,255,0.45); }
+    .ai-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 2px; margin-top: 12px;
+    }
+    .ai-tag-green  { background: rgba(82,183,136,0.18); color: #52b788; }
+    .ai-tag-amber  { background: rgba(184,147,90,0.20); color: var(--gold); }
+    .ai-int-row {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 3px; padding: 20px 24px;
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .ai-int-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.66rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.30); flex-shrink: 0;
+    }
+    .ai-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ai-chip {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem; font-weight: 600;
+      color: rgba(255,255,255,0.55);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      padding: 5px 12px; border-radius: 2px;
+    }
+
+    /* ─── INDUSTRIES ─────────────────────────── */
+    .ind-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-left: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+    }
+    .ind-card {
+      padding: 36px 30px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.22s;
+    }
+    .ind-card:hover { background: var(--white); }
+    .ind-icon { font-size: 1.8rem; margin-bottom: 14px; opacity: 0.75; }
+    .ind-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem; font-weight: 700; color: var(--ink); margin-bottom: 7px;
+    }
+    .ind-desc { font-size: 0.84rem; color: var(--faint); line-height: 1.55; }
+
+    /* ─── TESTIMONIALS ───────────────────────── */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .testi-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 3px; padding: 40px 36px;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .testi-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .testi-quote-mark {
+      font-family: 'Georgia', serif; font-size: 5rem; font-weight: 400;
+      color: var(--green-light); line-height: 0.8; margin-bottom: 18px;
+    }
+    .testi-quote { font-size: 1rem; color: var(--ink2); line-height: 1.80; font-style: italic; margin-bottom: 28px; }
+    .testi-rule  { width: 32px; height: 2px; background: var(--gold); margin-bottom: 18px; }
+    .testi-name  { font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+    .testi-role  { font-size: 0.82rem; color: var(--faint); margin-top: 4px; }
+
+    /* ─── PRICING ────────────────────────────── */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-left: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+    }
+    .price-card {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 40px; transition: background 0.22s;
+    }
+    .price-card:hover:not(.featured) { background: var(--white); }
+    .price-card.featured { background: linear-gradient(160deg, var(--green) 0%, var(--teal) 100%); }
+    .plan-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .featured .plan-name { color: rgba(255,255,255,0.50); }
+    .plan-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3.4rem; font-weight: 900; letter-spacing: -0.04em;
+      color: var(--ink); line-height: 1; margin-bottom: 6px;
+    }
+    .featured .plan-price { color: #fff; }
+    .plan-period { font-size: 0.88rem; color: var(--faint); margin-bottom: 36px; }
+    .featured .plan-period { color: rgba(255,255,255,0.45); }
+    .plan-hr { height: 1px; background: var(--border); margin-bottom: 28px; }
+    .featured .plan-hr { background: rgba(255,255,255,0.12); }
+    .plan-features { list-style: none; margin-bottom: 40px; }
+    .plan-features li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.95rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px;
+    }
+    .featured .plan-features li { color: rgba(255,255,255,0.68); }
+    .pcheck { color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .featured .pcheck { color: rgba(255,255,255,0.75); }
+
+    /* ─── CONTACT FORM ───────────────────────── */
+    .cta-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .cta-form-box {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 3px; padding: 52px 48px; box-shadow: var(--shadow-lg);
+    }
+    .form-group { margin-bottom: 22px; }
+    .form-label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    .form-input, .form-select {
+      width: 100%; border: 1px solid var(--border);
+      border-radius: 2px; padding: 14px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.97rem; color: var(--ink);
+      background: var(--cream); outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: var(--green); background: var(--white);
+    }
+    .form-input::placeholder { color: var(--faint); }
+    .form-select { cursor: pointer; }
+    .form-submit {
+      width: 100%; padding: 17px;
+      background: var(--green); color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem; font-weight: 800;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      border: none; border-radius: 2px; cursor: pointer;
+      transition: background 0.22s; margin-top: 6px;
+    }
+    .form-submit:hover { background: var(--green2); }
+    .form-privacy { font-size: 0.82rem; color: var(--faint); text-align: center; margin-top: 16px; line-height: 1.55; }
+
+    /* ─── FOOTER ─────────────────────────────── */
+    footer {
+      background: #0e1e16; color: rgba(255,255,255,0.42);
+      padding: 80px 0 32px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 56px; padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 32px;
+    }
+    .footer-logo img {
+      height: 72px;
+      width: auto;
+      filter: brightness(0) invert(1);   /* renders white on dark footer */
+      opacity: 0.85;
+    }
+    .footer-desc { font-size: 0.92rem; line-height: 1.75; margin-top: 16px; max-width: 280px; }
+    .footer-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 22px; padding: 7px 14px;
+      border: 1px solid rgba(255,255,255,0.09); border-radius: 2px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.10em; text-transform: uppercase;
+      color: rgba(255,255,255,0.30);
+    }
+    .f-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: 0.65; }
+    .footer-col h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); margin-bottom: 22px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 12px; }
+    .footer-col a { font-size: 0.9rem; transition: color 0.2s; }
+    .footer-col a:hover { color: rgba(255,255,255,0.85); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; }
+    .f-socials { display: flex; gap: 10px; }
+    .f-soc {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(255,255,255,0.09); border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; transition: all 0.2s;
+    }
+    .f-soc:hover { border-color: rgba(255,255,255,0.30); color: rgba(255,255,255,0.80); }
+
+    /* ─── Reveal ─────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.10s; }
+    .d2 { transition-delay: 0.20s; }
+    .d3 { transition-delay: 0.30s; }
+
+    /* ─── Responsive ──────────────────────────── */
+    @media (max-width: 1060px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left  { padding: 80px 48px 60px; border-right: none; border-bottom: 1px solid var(--border); }
+      .hero-right { padding: 60px 48px 80px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .ind-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 860px) {
+      .container, .container-sm { padding: 0 28px; }
+      .nav-inner { padding: 0 28px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav { padding: 20px 28px 28px; }
+      .section { padding: 80px 0; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-left { padding-right: 0; padding-bottom: 64px; margin-bottom: 0; border-bottom: 1px solid var(--border); }
+      .why-right { padding-left: 0; padding-top: 64px; border-left: none; }
+      .ai-grid { grid-template-columns: 1fr; gap: 56px; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .price-card { border-right: none; border-left: 1px solid var(--border); }
+      .cta-wrap { grid-template-columns: 1fr; gap: 56px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+      .trust-inner { flex-direction: column; gap: 20px; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .ind-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-stats { flex-wrap: wrap; gap: 24px; }
+      .pullquote-text { padding: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <img src="logo.png" alt="AI CFO360 Suite" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#platform">AI Platform</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary nav-cta" style="font-size:0.76rem; padding:12px 26px;">
+      Schedule a Consultation <span class="btn-arrow">&#x2192;</span>
+    </a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#services"    onclick="toggleMenu()">Services</a>
+  <a href="#platform"    onclick="toggleMenu()">AI Platform</a>
+  <a href="#about"       onclick="toggleMenu()">About</a>
+  <a href="#industries"  onclick="toggleMenu()">Industries</a>
+  <a href="#pricing"     onclick="toggleMenu()">Pricing</a>
+  <a href="#contact"     onclick="toggleMenu()">Schedule a Consultation &#x2192;</a>
+</div>
+
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-overline">Fractional CFO &amp; Controller Services</div>
+    <h1 class="hero-title">
+      Financial leadership<br />
+      your business can<br />
+      <em>rely on.</em>
+    </h1>
+    <p class="hero-body">
+      CFO360 provides senior-level fractional CFO and Controller services — combining deep financial expertise with AI-powered precision to give ambitious businesses the strategic edge of a world-class finance function.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary btn-lg">
+        Schedule a Consultation <span class="btn-arrow">&#x2192;</span>
+      </a>
+      <a href="#services" class="btn btn-outline btn-lg">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">150+</div>
+        <div class="hero-stat-label">Clients Served</div>
+      </div>
+      <div class="hero-stat-sep"></div>
+      <div>
+        <div class="hero-stat-num">$2B+</div>
+        <div class="hero-stat-label">Revenue Managed</div>
+      </div>
+      <div class="hero-stat-sep"></div>
+      <div>
+        <div class="hero-stat-num">15+</div>
+        <div class="hero-stat-label">Yrs Avg. Experience</div>
+      </div>
+      <div class="hero-stat-sep"></div>
+      <div>
+        <div class="hero-stat-num">98%</div>
+        <div class="hero-stat-label">Client Retention</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-header-title">Financial Dashboard — Q2 2025</span>
+        <span class="panel-live"><span class="live-dot"></span> Live &amp; Monitored</span>
+      </div>
+      <div class="panel-body">
+        <div class="metric-row">
+          <span class="m-label">Monthly Revenue</span>
+          <div class="m-right">
+            <span class="m-value">$847,200</span>
+            <span class="badge badge-up">&#x2191; 18.4%</span>
+          </div>
+        </div>
+        <div class="metric-row">
+          <span class="m-label">Gross Margin</span>
+          <div class="m-right">
+            <span class="m-value">62.3%</span>
+            <span class="badge badge-up">&#x2191; 4.1 pts</span>
+          </div>
+        </div>
+        <div class="metric-row">
+          <span class="m-label">Operating Cash Flow</span>
+          <div class="m-right">
+            <span class="m-value">$218K</span>
+            <span class="badge badge-up">&#x2191; 12%</span>
+          </div>
+        </div>
+        <div class="metric-row">
+          <span class="m-label">Days Sales Outstanding</span>
+          <div class="m-right">
+            <span class="m-value">32 days</span>
+            <span class="badge badge-up">&#x2193; 6 days</span>
+          </div>
+        </div>
+        <div class="metric-row">
+          <span class="m-label">Runway</span>
+          <div class="m-right">
+            <span class="m-value">18 months</span>
+            <span class="badge badge-neutral">Optimized</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel-chart">
+        <div class="chart-title">Revenue — Last 7 Months</div>
+        <div class="chart-bars">
+          <div class="cbar" style="height:38%"></div>
+          <div class="cbar" style="height:52%"></div>
+          <div class="cbar" style="height:44%"></div>
+          <div class="cbar" style="height:68%"></div>
+          <div class="cbar" style="height:60%"></div>
+          <div class="cbar" style="height:79%"></div>
+          <div class="cbar current" style="height:100%"></div>
+        </div>
+      </div>
+      <div class="panel-insight">
+        <div class="insight-label">AI Insight</div>
+        <div class="insight-text">Q3 shortfall of $85K detected. Recommend accelerating AR collections — projected to close 94% of the gap within 30 days.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ TRUST BAR ══════════ -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <span class="trust-label">Trusted by growth-stage companies across</span>
+    <div class="trust-sep"></div>
+    <div class="trust-stats">
+      <div>
+        <div class="trust-stat-num">SaaS</div>
+        <div class="trust-stat-txt">Software &amp; Tech</div>
+      </div>
+      <div>
+        <div class="trust-stat-num">PE</div>
+        <div class="trust-stat-txt">Private Equity</div>
+      </div>
+      <div>
+        <div class="trust-stat-num">CRE</div>
+        <div class="trust-stat-txt">Real Estate</div>
+      </div>
+      <div>
+        <div class="trust-stat-num">HC</div>
+        <div class="trust-stat-txt">Healthcare</div>
+      </div>
+      <div>
+        <div class="trust-stat-num">MFG</div>
+        <div class="trust-stat-txt">Manufacturing</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ SERVICES ══════════ -->
+<section class="section section-white" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow"><span class="eyebrow-bar"></span>Our Services</div>
+      <h2 class="section-title">Every dimension of financial<br /><em>leadership, covered.</em></h2>
+      <p class="section-body" style="margin-top:16px;">From day-to-day accounting oversight to high-level strategic planning — CFO360 delivers the full spectrum of finance leadership, precisely tailored to your stage of growth.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <div class="svc-num">01</div>
+        <div class="svc-title">Fractional CFO</div>
+        <p class="svc-desc">Strategic financial leadership and C-suite partnership — capital allocation, fundraising strategy, investor relations, and long-range planning without the full-time executive cost.</p>
+        <a href="#contact" class="svc-cta">Explore service <span>&#x2192;</span></a>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-num">02</div>
+        <div class="svc-title">Fractional Controller</div>
+        <p class="svc-desc">Hands-on oversight of your accounting function — month-end close, financial reporting, internal controls, audit preparation, and compliance readiness.</p>
+        <a href="#contact" class="svc-cta">Explore service <span>&#x2192;</span></a>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-num">03</div>
+        <div class="svc-title">FP&amp;A &amp; Forecasting</div>
+        <p class="svc-desc">Dynamic financial models, rolling forecasts, scenario planning, and KPI dashboards — giving your leadership team the clarity to make confident, decisive choices.</p>
+        <a href="#contact" class="svc-cta">Explore service <span>&#x2192;</span></a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">04</div>
+        <div class="svc-title">Cash Flow Optimization</div>
+        <p class="svc-desc">AI-driven cash forecasting, working capital management, and AR/AP optimization — ensuring your business always has runway and capital ready to deploy.</p>
+        <a href="#contact" class="svc-cta">Explore service <span>&#x2192;</span></a>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-num">05</div>
+        <div class="svc-title">M&amp;A &amp; Capital Advisory</div>
+        <p class="svc-desc">Financial due diligence, deal structuring, valuation modeling, and post-merger integration — whether you are acquiring, divesting, or raising capital.</p>
+        <a href="#contact" class="svc-cta">Explore service <span>&#x2192;</span></a>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-num">06</div>
+        <div class="svc-title">Systems &amp; ERP Optimization</div>
+        <p class="svc-desc">Implement the right financial technology — NetSuite, QuickBooks, Xero and more — integrated with AI automation to eliminate manual bottlenecks at every level.</p>
+        <a href="#contact" class="svc-cta">Explore service <span>&#x2192;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ PULLQUOTE ══════════ -->
+<div class="pullquote-wrap">
+  <div class="reveal">
+    <p class="pullquote-text">"The precision of enterprise finance — the agility of a dedicated partner."</p>
+    <div class="pullquote-attr">The CFO360 Commitment</div>
+  </div>
+</div>
+
+
+<!-- ══════════ WHY + PROCESS ══════════ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="why-grid">
+
+      <div class="why-left">
+        <div class="eyebrow reveal"><span class="eyebrow-bar"></span>Why CFO360</div>
+        <h2 class="section-title reveal">Built on expertise.<br /><em>Driven by precision.</em></h2>
+        <p class="section-body reveal" style="margin-bottom:48px;">We built CFO360 because growing businesses deserve the same financial firepower as the Fortune 500 — without the bureaucracy, the overhead, or the compromise.</p>
+        <div>
+          <div class="why-item reveal">
+            <div class="why-num">I.</div>
+            <div>
+              <div class="why-title">Senior talent, flexible engagement</div>
+              <p class="why-desc">Every CFO360 advisor brings 15+ years of Big 4, investment banking, or Fortune 500 experience — engaged at exactly the scope you need.</p>
+            </div>
+          </div>
+          <div class="why-item reveal d1">
+            <div class="why-num">II.</div>
+            <div>
+              <div class="why-title">AI innovation across all platforms</div>
+              <p class="why-desc">Our AI layer integrates with your existing tools and supercharges every workflow — from close automation to multi-scenario modeling in minutes, not weeks.</p>
+            </div>
+          </div>
+          <div class="why-item reveal d2">
+            <div class="why-num">III.</div>
+            <div>
+              <div class="why-title">Insight you can act on, immediately</div>
+              <p class="why-desc">Real-time dashboards, daily KPI alerts, and clear recommendations — delivered with board-room rigor and the speed of modern technology.</p>
+            </div>
+          </div>
+          <div class="why-item reveal d3">
+            <div class="why-num">IV.</div>
+            <div>
+              <div class="why-title">A true strategic partner</div>
+              <p class="why-desc">We show up as an integrated member of your leadership team — attending board meetings, partnering with investors, and rolling up our sleeves when the stakes are highest.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-right">
+        <div class="eyebrow reveal"><span class="eyebrow-bar"></span>Our Process</div>
+        <h2 class="section-title reveal" style="font-size:clamp(1.8rem,3vw,2.6rem);">How we<br /><em>get started.</em></h2>
+        <div style="margin-top:48px;">
+          <div class="process-item reveal">
+            <div><div class="process-circle">1</div></div>
+            <div class="process-body">
+              <div class="process-title">Discovery &amp; Financial Audit</div>
+              <p class="process-desc">We begin with a thorough assessment of your finance function, systems, and goals — designing a tailored engagement scope from day one.</p>
+            </div>
+          </div>
+          <div class="process-item reveal d1">
+            <div><div class="process-circle">2</div></div>
+            <div class="process-body">
+              <div class="process-title">Onboarding &amp; AI Integration</div>
+              <p class="process-desc">We connect your systems, build your financial infrastructure, and deploy AI automation — all operational within the first two weeks.</p>
+            </div>
+          </div>
+          <div class="process-item reveal d2">
+            <div><div class="process-circle">3</div></div>
+            <div class="process-body">
+              <div class="process-title">Active CFO / Controller Engagement</div>
+              <p class="process-desc">Your dedicated advisor delivers insights, manages close cycles, and attends leadership meetings as a trusted member of your team.</p>
+            </div>
+          </div>
+          <div class="process-item reveal d3">
+            <div><div class="process-circle">4</div></div>
+            <div class="process-body">
+              <div class="process-title">Continuous Optimization</div>
+              <p class="process-desc">Monthly reviews, model refinement, and evolving strategic guidance — our partnership deepens as your business grows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ AI PLATFORM ══════════ -->
+<section class="section section-green" id="platform">
+  <div class="container">
+    <div class="ai-grid">
+      <div>
+        <div class="eyebrow reveal" style="color:rgba(255,255,255,0.45);">
+          <span class="eyebrow-bar" style="background:rgba(255,255,255,0.30);"></span>AI-Powered Platform
+        </div>
+        <h2 class="section-title reveal" style="color:#fff; margin-bottom:18px;">Finance intelligence<br /><em style="color:rgba(255,255,255,0.60);">that never sleeps.</em></h2>
+        <p class="section-body reveal" style="color:rgba(255,255,255,0.58); margin-bottom:8px;">We are the only fractional finance firm built AI-first. Our platform integrates across every tool you use — delivering real-time insights, automating workflows, and catching risks before they become costly.</p>
+        <div class="ai-cap reveal" style="margin-top:40px;">
+          <div class="ai-cap-icon">&#x1F9E0;</div>
+          <div>
+            <div class="ai-cap-title">Intelligent Forecasting Engine</div>
+            <p class="ai-cap-desc">ML models trained on your data generate rolling 13-week cash forecasts and 3-year projections — with confidence intervals and scenario analysis.</p>
+          </div>
+        </div>
+        <div class="ai-cap reveal d1">
+          <div class="ai-cap-icon">&#x1F50E;</div>
+          <div>
+            <div class="ai-cap-title">Proactive Anomaly Detection</div>
+            <p class="ai-cap-desc">Continuous monitoring flags unusual transactions and budget variances — often weeks before they would otherwise surface.</p>
+          </div>
+        </div>
+        <div class="ai-cap reveal d2">
+          <div class="ai-cap-icon">&#x1F4CB;</div>
+          <div>
+            <div class="ai-cap-title">Automated Board Reporting</div>
+            <p class="ai-cap-desc">Polished, investor-ready board packages generated automatically — with AI narrative commentary reviewed by your CFO360 advisor.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ai-cards-col reveal">
+        <div class="ai-stat-card">
+          <div class="ai-stat-label">Runway Forecast</div>
+          <div class="ai-stat-value">18 mo.</div>
+          <div class="ai-stat-sub">Projected at current burn &amp; revenue growth rate</div>
+          <div><span class="ai-tag ai-tag-green">&#x2191; Up 4 months since engagement</span></div>
+        </div>
+        <div class="ai-stat-card">
+          <div class="ai-stat-label">Month-End Close Cycle</div>
+          <div class="ai-stat-value">6 days</div>
+          <div class="ai-stat-sub">Down from 18 days prior to CFO360</div>
+          <div><span class="ai-tag ai-tag-amber">Automated close workflow active</span></div>
+        </div>
+        <div class="ai-int-row">
+          <span class="ai-int-label">Integrations</span>
+          <div class="ai-chips">
+            <span class="ai-chip">QuickBooks</span>
+            <span class="ai-chip">NetSuite</span>
+            <span class="ai-chip">Xero</span>
+            <span class="ai-chip">Stripe</span>
+            <span class="ai-chip">Salesforce</span>
+            <span class="ai-chip">HubSpot</span>
+            <span class="ai-chip">+44 more</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ INDUSTRIES ══════════ -->
+<section class="section section-white" id="industries">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="eyebrow eyebrow-center"><span class="eyebrow-bar"></span>Industries<span class="eyebrow-bar"></span></div>
+      <h2 class="section-title" style="text-align:center;">We understand your<br /><em>business model.</em></h2>
+      <p class="section-body" style="text-align:center; margin:16px auto 0;">Deep sector experience means faster time-to-value and advice that fits your specific dynamics — not generic frameworks applied indiscriminately.</p>
+    </div>
+    <div class="ind-grid">
+      <div class="ind-card reveal">
+        <div class="ind-icon">&#x1F4BB;</div>
+        <div class="ind-name">SaaS &amp; Technology</div>
+        <p class="ind-desc">ARR modeling, unit economics, fundraise readiness</p>
+      </div>
+      <div class="ind-card reveal d1">
+        <div class="ind-icon">&#x1F4B0;</div>
+        <div class="ind-name">Private Equity</div>
+        <p class="ind-desc">Portfolio finance, reporting, exit preparation</p>
+      </div>
+      <div class="ind-card reveal d2">
+        <div class="ind-icon">&#x1F3D7;</div>
+        <div class="ind-name">Real Estate</div>
+        <p class="ind-desc">Fund structures, waterfall modeling, asset reporting</p>
+      </div>
+      <div class="ind-card reveal d3">
+        <div class="ind-icon">&#x2695;</div>
+        <div class="ind-name">Healthcare &amp; MedTech</div>
+        <p class="ind-desc">Reimbursement modeling, compliance, cost structures</p>
+      </div>
+      <div class="ind-card reveal">
+        <div class="ind-icon">&#x1F6CD;</div>
+        <div class="ind-name">E-Commerce &amp; Retail</div>
+        <p class="ind-desc">Inventory financing, margin analysis, DTC metrics</p>
+      </div>
+      <div class="ind-card reveal d1">
+        <div class="ind-icon">&#x1F527;</div>
+        <div class="ind-name">Professional Services</div>
+        <p class="ind-desc">Utilization rates, billing optimization, profitability</p>
+      </div>
+      <div class="ind-card reveal d2">
+        <div class="ind-icon">&#x1F3ED;</div>
+        <div class="ind-name">Manufacturing</div>
+        <p class="ind-desc">COGS management, supply chain finance, CapEx</p>
+      </div>
+      <div class="ind-card reveal d3">
+        <div class="ind-icon">&#x1F331;</div>
+        <div class="ind-name">Non-Profits</div>
+        <p class="ind-desc">Grant management, 990 preparation, donor reporting</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="section section-cream2">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="eyebrow eyebrow-center"><span class="eyebrow-bar"></span>Client Testimonials<span class="eyebrow-bar"></span></div>
+      <h2 class="section-title" style="text-align:center;">Trusted by leaders,<br /><em>validated by results.</em></h2>
+      <p class="section-body" style="text-align:center; margin:16px auto 0;">The measure of our work is the growth, clarity, and confidence our clients experience — in their own words.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote-mark">&ldquo;</div>
+        <p class="testi-quote">CFO360 had our entire finance function operating at an institutional level within 60 days. Their AI forecasting identified a cash shortfall three months out — giving us the time to act and avoid a serious operational crisis. The most valuable investment we have made as a company.</p>
+        <div class="testi-rule"></div>
+        <div class="testi-name">Marcus Reynolds</div>
+        <div class="testi-role">Chief Executive Officer — Nexio SaaS, Series A</div>
+      </div>
+      <div class="testi-card reveal d1">
+        <div class="testi-quote-mark">&ldquo;</div>
+        <p class="testi-quote">We were preparing for a $50M raise with no board-ready financials. CFO360 stepped in, built our complete financial model, and coached our leadership through every investor diligence request. We closed in four months. An exceptional team in every regard.</p>
+        <div class="testi-rule"></div>
+        <div class="testi-name">Sarah Kim</div>
+        <div class="testi-role">Founder &amp; CEO — PulseHealth, Pre-Series B</div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="testi-quote-mark">&ldquo;</div>
+        <p class="testi-quote">As a PE-backed company, our investors expected institutional-grade reporting from day one. CFO360 integrated with our NetSuite environment, automated our monthly close package, and cut our close cycle from 18 days to six. Their precision and professionalism are unmatched.</p>
+        <div class="testi-rule"></div>
+        <div class="testi-name">David Torres</div>
+        <div class="testi-role">Chief Operating Officer — Vantage Distribution Group</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ PRICING ══════════ -->
+<section class="section section-white" id="pricing">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="eyebrow eyebrow-center"><span class="eyebrow-bar"></span>Pricing<span class="eyebrow-bar"></span></div>
+      <h2 class="section-title" style="text-align:center;">Transparent. Predictable.<br /><em>No surprises.</em></h2>
+      <p class="section-body" style="text-align:center; margin:16px auto 0;">Choose the engagement that fits your stage — and scale as your business evolves.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">$3,500</div>
+        <div class="plan-period">per month — Fractional Controller</div>
+        <div class="plan-hr"></div>
+        <ul class="plan-features">
+          <li><span class="pcheck">&#x2713;</span> Monthly financial close oversight</li>
+          <li><span class="pcheck">&#x2713;</span> P&amp;L, Balance Sheet &amp; Cash Flow</li>
+          <li><span class="pcheck">&#x2713;</span> AI-powered KPI dashboard</li>
+          <li><span class="pcheck">&#x2713;</span> Two strategy calls per month</li>
+          <li><span class="pcheck">&#x2713;</span> QuickBooks or Xero integration</li>
+          <li><span class="pcheck">&#x2713;</span> Email &amp; Slack support</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Get Started <span class="btn-arrow">&#x2192;</span></a>
+      </div>
+      <div class="price-card featured reveal d1">
+        <div class="plan-name">Growth — Most Requested</div>
+        <div class="plan-price">$7,500</div>
+        <div class="plan-period">per month — Fractional CFO &amp; Controller</div>
+        <div class="plan-hr"></div>
+        <ul class="plan-features">
+          <li><span class="pcheck">&#x2713;</span> Everything in Starter</li>
+          <li><span class="pcheck">&#x2713;</span> Dedicated Fractional CFO advisor</li>
+          <li><span class="pcheck">&#x2713;</span> 13-week AI cash forecast</li>
+          <li><span class="pcheck">&#x2713;</span> Board &amp; investor reporting package</li>
+          <li><span class="pcheck">&#x2713;</span> FP&amp;A &amp; scenario modeling</li>
+          <li><span class="pcheck">&#x2713;</span> Unlimited platform integrations</li>
+          <li><span class="pcheck">&#x2713;</span> 4 sessions + board attendance</li>
+        </ul>
+        <a href="#contact" class="btn btn-white">Get Started <span class="btn-arrow">&#x2192;</span></a>
+      </div>
+      <div class="price-card reveal d2">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">Custom</div>
+        <div class="plan-period">per month — Full Finance Function</div>
+        <div class="plan-hr"></div>
+        <ul class="plan-features">
+          <li><span class="pcheck">&#x2713;</span> Everything in Growth</li>
+          <li><span class="pcheck">&#x2713;</span> Dedicated CFO &amp; Controller team</li>
+          <li><span class="pcheck">&#x2713;</span> M&amp;A due diligence &amp; advisory</li>
+          <li><span class="pcheck">&#x2713;</span> Capital raise &amp; debt structuring</li>
+          <li><span class="pcheck">&#x2713;</span> ERP implementation oversight</li>
+          <li><span class="pcheck">&#x2713;</span> 24-hour response SLA</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Speak with Us <span class="btn-arrow">&#x2192;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ CONTACT / CTA ══════════ -->
+<section class="section section-cream2" id="contact">
+  <div class="container">
+    <div class="cta-wrap">
+      <div class="reveal">
+        <div class="eyebrow"><span class="eyebrow-bar"></span>Get Started</div>
+        <h2 class="section-title">Let us show you<br />what <em>CFO360</em><br />can do for you.</h2>
+        <p class="section-body" style="margin-top:18px; margin-bottom:36px;">Schedule a complimentary 30-minute consultation. We'll assess your current finance function, identify your greatest opportunities, and show you exactly what a CFO360 engagement would look like — no obligation.</p>
+        <a href="mailto:hello@cfo360.com" class="btn btn-primary btn-lg">
+          Schedule a Consultation <span class="btn-arrow">&#x2192;</span>
+        </a>
+        <p style="margin-top:18px; font-size:0.9rem; color:var(--faint);">
+          Or call us at <a href="tel:+18002363360" style="color:var(--green); font-weight:700;">1-800-CFO-360</a>
+        </p>
+      </div>
+      <div class="cta-form-box reveal d1">
+        <p style="font-family:'Montserrat',sans-serif; font-size:0.72rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:28px;">Request a Consultation</p>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company</label>
+          <input type="text" class="form-input" placeholder="Company name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Business Email</label>
+          <input type="email" class="form-input" placeholder="you@company.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Interest</label>
+          <select class="form-select form-input">
+            <option value="" disabled selected>Select a service</option>
+            <option>Fractional CFO</option>
+            <option>Fractional Controller</option>
+            <option>FP&amp;A &amp; Forecasting</option>
+            <option>M&amp;A Advisory</option>
+            <option>Full Finance Function</option>
+            <option>Not sure — advise me</option>
+          </select>
+        </div>
+        <button class="form-submit" id="formSubmit">Request a Consultation &#x2192;</button>
+        <p class="form-privacy">Your information is strictly confidential. We respond within one business day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo footer-logo">
+          <img src="logo.png" alt="AI CFO360 Suite" />
+        </div>
+        <p class="footer-desc">Elite fractional CFO and Controller services backed by AI innovation — delivering the financial leadership your business deserves, on your terms.</p>
+        <div class="footer-badge"><span class="f-dot"></span> AI-Powered Financial Leadership</div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Fractional CFO</a></li>
+          <li><a href="#services">Fractional Controller</a></li>
+          <li><a href="#services">FP&amp;A &amp; Forecasting</a></li>
+          <li><a href="#services">Cash Flow Management</a></li>
+          <li><a href="#services">M&amp;A Advisory</a></li>
+          <li><a href="#services">ERP Optimization</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About CFO360</a></li>
+          <li><a href="#platform">AI Platform</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@cfo360.com">hello@cfo360.com</a></li>
+          <li><a href="tel:+18002363360">1-800-CFO-360</a></li>
+          <li><a href="#contact">Schedule a Call</a></li>
+          <li style="margin-top:14px;"><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2025 CFO360. All rights reserved.</div>
+      <div class="f-socials">
+        <a href="#" class="f-soc">in</a>
+        <a href="#" class="f-soc">&#x1D54F;</a>
+        <a href="#" class="f-soc">&#x25B6;</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20));
+
+  // Mobile nav
+  function toggleMenu() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+  document.addEventListener('click', e => {
+    const mn = document.getElementById('mobileNav');
+    const hb = document.getElementById('hamburger');
+    if (!mn.contains(e.target) && !hb.contains(e.target)) mn.classList.remove('open');
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(el => { if (el.isIntersecting) { el.target.classList.add('visible'); io.unobserve(el.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Form submit
+  document.getElementById('formSubmit').addEventListener('click', function () {
+    this.textContent = 'Request Received — We\'ll be in touch within 24 hours.';
+    this.style.background = '#2d6a4f';
+    this.disabled = true;
+  });
+</script>
+</body>
+</html>
